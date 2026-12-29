@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://powerrackwiki.com/data/schema.json",
+  "title": "PowerRackWiki Open Specification Dataset",
+  "description": "Normalized millimeter-accurate power rack series, models, variants, attachments, compatibility overrides, and official citation records.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "license",
+    "source_url",
+    "generated_at",
+    "brands",
+    "rack_series",
+    "rack_models",
+    "rack_variants",
+    "attachments",
+    "compatibility_overrides",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "license": {
+      "type": "string",
+      "const": "CC-BY-4.0"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "datasets": {
+      "type": "object",
+      "properties": {
+        "racks_csv": {
+          "type": "string",
+          "format": "uri"
+        },
+        "attachments_csv": {
+          "type": "string",
+          "format": "uri"
+        },
+        "compatibility_overrides_csv": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sources_csv": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "brands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "country_code",
+          "regions",
+          "default_unit_system",
+          "website_url"
+        ]
+      }
+    },
+    "rack_series": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "brand_slug",
+          "name",
+          "generation",
+          "tube_front_mm",
+          "tube_side_mm",
+          "hole_diameter_mm",
+          "hole_spacing_main_mm",
+          "hole_faces",
+          "source_url",
+          "last_verified_at"
+        ]
+      }
+    },
+    "rack_models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "series_id",
+          "brand_slug",
+          "name",
+          "structure_type",
+          "source_url",
+          "last_verified_at"
+        ]
+      }
+    },
+    "rack_variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "model_slug",
+          "height_mm",
+          "depth_mm",
+          "colors",
+          "currency",
+          "product_url"
+        ]
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "brand_slug",
+          "name",
+          "category",
+          "mount_type",
+          "pin_count",
+          "is_safety_critical",
+          "source_url",
+          "last_verified_at"
+        ]
+      }
+    },
+    "compatibility_overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rack_series_id",
+          "attachment_slug",
+          "level",
+          "reason_code",
+          "explanation",
+          "source_url",
+          "last_verified_at"
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_type",
+          "entity_id",
+          "field_name",
+          "source_url",
+          "checked_at"
+        ]
+      }
+    }
+  }
+}

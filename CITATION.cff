@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use this dataset, please cite it as below. Data from PowerRackWiki (https://powerrackwiki.com).
+type: dataset
+title: Power Rack and Attachment Compatibility Specs
+abstract: 'Citation-backed physical interface specifications for 90 power racks and 163 rack attachments
+  across North American, European and Asian home-gym brands (Rogue, REP, Titan, Bells of Steel, PRx, ATX,
+  Eleiko, Force USA, Giant Lifting, Mikolo and more). Measurements use true millimeter dimensions (76.2mm
+  vs 75.0mm uprights, hole diameter, pin clearance, 50.8mm vs 50.0mm spacing, inside width), paired with
+  41 community-verified cross-brand compatibility overrides and 346 manufacturer source records. Source:
+  https://powerrackwiki.com'
+authors:
+- name: PowerRackWiki
+  website: https://powerrackwiki.com/
+url: https://powerrackwiki.com/
+date-released: '2026-12-29'
+keywords:
+- power rack
+- home gym
+- squat rack
+- fitness equipment
+- compatibility
+- open data
+- specifications
+repository: https://github.com/evepupil/power-rack-compatibility-specs
+license: MIT
